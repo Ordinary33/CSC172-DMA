@@ -30,7 +30,7 @@ class RareProtocolGrouper(BaseEstimator, TransformerMixin):
         return X
 
 
-def build_preprocessor(feature_cols: list[str]) -> Pipeline:
+def get_preprocessor_steps(feature_cols: list[str]) -> list[tuple]:
     cat_cols = [c for c in CAT_COLS if c in feature_cols]
     num_cols = [c for c in feature_cols if c not in cat_cols]
 
@@ -54,9 +54,7 @@ def build_preprocessor(feature_cols: list[str]) -> Pipeline:
             )
         )
 
-    return Pipeline(
-        steps=[
-            ("rare_proto", RareProtocolGrouper()),
-            ("col_transform", ColumnTransformer(transformers=transformers)),
-        ]
-    )
+    return [
+        ("rare_proto", RareProtocolGrouper()),
+        ("col_transform", ColumnTransformer(transformers=transformers)),
+    ]

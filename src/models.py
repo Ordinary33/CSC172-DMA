@@ -6,16 +6,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
 from src.config import RANDOM_STATE
-from src.preprocessing import build_preprocessor
+from src.preprocessing import get_preprocessor_steps
 
 
 def get_base_models(strategy: str = "balanced") -> dict:
-    """
-    strategy:
-      - 'unweighted': default class priors/weights
-      - 'balanced': class_weight='balanced' (uniform priors for GNB)
-      - 'oversampled': unweighted estimator paired with RandomOverSampler inside CV fold
-    """
     use_balanced = strategy == "balanced"
 
     return {
@@ -26,7 +20,6 @@ def get_base_models(strategy: str = "balanced") -> dict:
             max_iter=1000,
             class_weight="balanced" if use_balanced else None,
             random_state=RANDOM_STATE,
-            n_jobs=-1,
         ),
         "DecisionTree": DecisionTreeClassifier(
             max_depth=20,
@@ -47,10 +40,9 @@ def get_base_models(strategy: str = "balanced") -> dict:
 
 def build_model_pipeline(model_name: str, feature_cols: list[str], strategy: str = "balanced") -> ImbPipeline:
     estimator = get_base_models(strategy=strategy)[model_name]
-    steps = [("preprocess", build_preprocessor(feature_cols))]
+    steps = get_preprocessor_steps(feature_cols)
 
     if strategy == "oversampled":
-        # Cap minority oversampling at 5,000 samples per rare class to avoid memory bloat & overfitting
         sampling_strategy = {
             "Worms": 5000,
             "Shellcode": 5000,
