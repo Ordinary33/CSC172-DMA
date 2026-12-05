@@ -1,0 +1,4 @@
+feature,chi2_stat,p_value,significant_0.05
+proto,70850.6,0.0,True
+service,60134.13,0.0,True
+state,17608.38,0.0,True

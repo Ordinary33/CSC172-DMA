@@ -1,0 +1,5 @@
+model,strategy,test_macro_f1,test_weighted_f1,test_balanced_acc,test_accuracy,test_macro_precision,test_macro_recall,train_time_sec
+DecisionTree,oversampled,0.5042,0.7657,0.5679,0.7412,0.4887,0.5679,3.1
+RandomForest,oversampled,0.495,0.7753,0.5647,0.7529,0.5218,0.5647,7.94
+LogisticRegression,oversampled,0.3902,0.729,0.518,0.7143,0.4131,0.518,34.57
+GaussianNB,unweighted,0.185,0.3957,0.4134,0.3346,0.3441,0.4134,0.61
