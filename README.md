@@ -1,4 +1,4 @@
-# CSC172-DMA
+# CSC172-Data Mining and Analysis
 Multi-Class Network Intrusion Detection on UNSW-NB15: An Empirical Evaluation of Classical Classifiers Under Class Imbalance and Feature Redundancy
 
 # Multi-Class Network Intrusion Detection on UNSW-NB15
